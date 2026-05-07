@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Elif YKS">
+<meta name="theme-color" content="#D4537E">
+<title>Elif YKS 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --pink: #D4537E;
+    --pink-dark: #993556;
+    --pink-darker: #72243E;
+    --pink-light: #FBEAF0;
+    --pink-mid: #ED93B1;
+    --pink-border: #F4C0D1;
+    --amber: #FAEEDA;
+    --amber-text: #854F0B;
+    --amber-border: #FAC775;
+    --bg: #fff;
+    --bg2: #fafafa;
+    --text: #1a1a1a;
+    --text2: #666;
+    --border: rgba(0,0,0,0.1);
+    --radius: 14px;
+    --font: 'Nunito', sans-serif;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg2);
+    font-family: var(--font);
+    color: var(--text);
+    overscroll-behavior: none;
+  }
+
+  .app {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+  }
+
+  /* ---- HEADER ---- */
+  .header {
+    background: var(--pink);
+    padding: 52px 20px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .app-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: -0.3px;
+  }
+
+  .heart-icon {
+    font-size: 22px;
+    animation: heartbeat 1.6s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.18); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    56% { transform: scale(1); }
+  }
+
+  .app-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  .overall-right {
+    text-align: right;
+  }
+
+  .overall-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .overall-pct {
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .overall-box {
+    background: rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .overall-num {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    min-width: 44px;
+  }
+
+  .bar-col { flex: 1; }
+
+  .bar-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  .bar-wrap {
+    background: rgba(255,255,255,0.3);
+    border-radius: 99px;
+    height: 7px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: #fff;
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ---- TABS ---- */
+  .tabs-wrap {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 153px;
+    z-index: 19;
+  }
+
+  .day-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 10px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .day-tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid var(--pink-border);
+    background: var(--bg);
+    color: var(--pink);
+    transition: all 0.15s;
+    white-space: nowrap;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .tab:active { transform: scale(0.95); }
+  .tab.active { background: var(--pink); border-color: var(--pink); color: #fff; }
+  .tab.done { background: var(--pink-light); border-color: var(--pink-mid); color: var(--pink-darker); }
+
+  /* ---- BODY ---- */
+  .day-body {
+    padding: 14px 14px 100px;
+  }
+
+  .day-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .day-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .day-stat {
+    font-size: 13px;
+    color: var(--pink);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .day-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .day-bar-wrap {
+    flex: 1;
+    background: var(--pink-border);
+    border-radius: 99px;
+    height: 5px;
+    overflow: hidden;
+  }
+
+  .day-bar-fill {
+    height: 100%;
+    background: var(--pink);
+    border-radius: 99px;
+    transition: width 0.4s;
+  }
+
+  .day-bar-pct {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pink);
+    min-width: 34px;
+    text-align: right;
+  }
+
+  /* ---- BLOCKS ---- */
+  .blocks { display: flex; flex-direction: column; gap: 9px; }
+
+  .bcard {
+    background: var(--bg);
+    border: 1.5px solid var(--pink-border);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.18s;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .bcard:active { transform: scale(0.975); background: var(--pink-light); }
+
+  .bcard.done {
+    background: var(--pink-light);
+    border-color: var(--pink-mid);
+  }
+
+  .bcard.rest {
+    background: var(--bg2);
+    border-color: var(--border);
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  .bcard.rest:active { transform: none; background: var(--bg2); }
+
+  /* checkbox */
+  .cb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--pink-mid);
+    flex-shrink: 0;
+    margin-top: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .bcard.done .cb {
+    background: var(--pink);
+    border-color: var(--pink);
+    transform: scale(1.1);
+  }
+
+  .cbcheck {
+    opacity: 0;
+    transform: scale(0.3);
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .bcard.done .cbcheck {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* block content */
+  .bcontent { flex: 1; min-width: 0; }
+
+  .bmeta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .blabel {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--pink-darker);
+    background: var(--pink-light);
+    padding: 2px 9px;
+    border-radius: 99px;
+    border: 1px solid var(--pink-border);
+    letter-spacing: 0.2px;
+  }
+
+  .btime {
+    font-size: 11px;
+    color: var(--text2);
+    font-weight: 600;
+  }
+
+  .btext {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.5;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .bcard.done .btext {
+    text-decoration: line-through;
+    color: var(--text2);
+    opacity: 0.7;
+  }
+
+  .bcond {
+    font-size: 11px;
+    color: var(--amber-text);
+    background: var(--amber);
+    padding: 3px 9px;
+    border-radius: 99px;
+    display: inline-block;
+    margin-top: 6px;
+    border: 1px solid var(--amber-border);
+    font-weight: 600;
+  }
+
+  .rest-lbl {
+    font-size: 10px;
+    color: var(--text2);
+    background: var(--bg2);
+    padding: 2px 9px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    font-weight: 600;
+  }
+
+  /* ---- DAY DONE BANNER ---- */
+  .day-done-bar {
+    background: var(--pink-light);
+    border: 1.5px solid var(--pink-mid);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    text-align: center;
+    margin-top: 14px;
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .day-done-bar p {
+    font-size: 14px;
+    color: var(--pink-darker);
+    font-weight: 700;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* ---- TOAST ---- */
+  .toast-wrap {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    pointer-events: none;
+  }
+
+  .toast {
+    background: var(--pink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--font);
+    padding: 12px 24px;
+    border-radius: 99px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* ---- CONFETTI ---- */
+  .confetti-piece {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 998;
+    animation: confettiFall 1.2s ease-in forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translateY(280px) rotate(720deg) scale(0.5); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-row">
+      <div>
+        <div class="app-name">
+          <span class="heart-icon">💗</span>
+          elif yks
+        </div>
+        <div class="app-sub">8 – 17 Mayıs 2025 Kampı</div>
+      </div>
+      <div class="overall-right">
+        <div class="overall-label">genel ilerleme</div>
+        <div class="overall-pct" id="opct">0%</div>
+      </div>
+    </div>
+    <div class="overall-box">
+      <div class="overall-num" id="onum">0 / 0</div>
+      <div class="bar-col">
+        <div class="bar-label">toplam blok tamamlama</div>
+        <div class="bar-wrap">
+          <div class="bar-fill" id="obar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-wrap">
+    <div class="day-tabs" id="tabs"></div>
+  </div>
+
+  <!-- DAY BODY -->
+  <div class="day-body" id="body"></div>
+
+  <!-- TOAST -->
+  <div class="toast-wrap">
+    <div class="toast" id="toast"></div>
+  </div>
+
+</div>
+
+<script>
+const DAYS = [
+  {id:"d8", tab:"8 May", title:"8 Mayıs, Perşembe", blocks:[
+    {id:"8a", l:"Blok 1", t:"06:00 – 07:45", tx:"Hücresel Solunum"},
+    {id:"8b", l:"Blok 2", t:"08:00 – 09:45", tx:"Fermantasyon"},
+    {id:"8c", l:"Blok 3", t:"10:30 – 11:50", tx:"Eyüp B. Diziler – 1. ve 2. Video"},
+    {id:"8d", l:"Blok 4", t:"12:00 – 13:45", tx:"Eyüp B. Diziler – 3. Video + Aritmetik Dizi 3 Test"},
+    {id:"8e", l:"Blok 5", t:"14:00 – 15:45", tx:"Eyüp B. Diziler – 4. Video + Geometrik Dizi 3 Test"},
+    {id:"8f", l:"Blok 6", t:"17:00 – 19:00", tx:"Diziler 91. Video + Sıfırdan Sonsuza Parabol (1. saate kadar izle)"},
+    {id:"8g", l:"Blok 7", t:"19:30 – 21:00", tx:"Sıfırdan Sonsuza kalan kısım + 3D AYT Parabol soruları bitirilecek"},
+    {id:"8h", l:"Blok 8", t:"21:30 – 23:00", tx:"Telafi / Biyoloji tekrar + 1 test Geometrik + 1 test Aritmetik", cond:"Karın ağrısı yoksa: Görkem Şahin Organik Kimya ilk 2 video"},
+  ]},
+  {id:"d9", tab:"9 May", title:"9 Mayıs, Cuma", blocks:[
+    {id:"9a", l:"Blok 1", t:"06:00 – 07:45", tx:"Görkem Şahin Organik Kimya – Video 3-4"},
+    {id:"9b", l:"Blok 2", t:"08:00 – 09:45", tx:"Görkem Şahin Organik Kimya – Video 5-6"},
+    {id:"9c", l:"Blok 3", t:"10:30 – 11:50", tx:"Sıfırdan Sonsuza Logaritma: önce hocadan dinle, sonra soruları çöz"},
+    {id:"9d", l:"Blok 4-8", t:"12:00 – 23:00", tx:"Dinlenme / Serbest", rest:true},
+  ]},
+  {id:"d10", tab:"10 May", title:"10 Mayıs, Cumartesi", blocks:[
+    {id:"10a", l:"Blok 1", t:"06:00 – 07:45", tx:"Görkem Şahin Organik Kimya – Video 7-8"},
+    {id:"10b", l:"Blok 2", t:"08:00 – 09:45", tx:"Görkem Şahin Organik Kimya – Video 9 (eksik kalırsa Blok 3'te tamamla)"},
+    {id:"10c", l:"Blok 3", t:"10:30 – 11:50", tx:"Görkem Şahin Organik Kimya – Video 10 + 2 Test Logaritma Kazanım"},
+    {id:"10d", l:"Blok 4-6", t:"12:00 – 19:00", tx:"Serbest", rest:true},
+    {id:"10e", l:"Blok 7", t:"19:30 – 21:00", tx:"Sabahki videolardan soru çözümü + Eyüp B. Logaritma Birebir ÖSYM (önce kendin çöz)"},
+    {id:"10f", l:"Blok 8", t:"21:30 – 23:00", tx:"Yusuf Mert Aslan – TYT Tarih Video 1 + Coğrafya Video 1 (Coğrafyada not al, Tarihi iyice dinle)"},
+  ]},
+  {id:"d11", tab:"11 May", title:"11 Mayıs, Pazar", blocks:[
+    {id:"11a", l:"Blok 1", t:"06:00 – 07:45", tx:"Görkem Şahin Organik Kimya – Video 11-12"},
+    {id:"11b", l:"Blok 2", t:"08:00 – 09:45", tx:"Görkem Şahin Organik Kimya – Video 13-14"},
+    {id:"11c", l:"Blok 3", t:"10:30 – 11:50", tx:"Sıfırdan Sonsuza Matematik – Limit ilk 1 saatlik kısım"},
+    {id:"11d", l:"Blok 4", t:"12:00 – 13:45", tx:"Limit videosunun kalan 30 dakikası + 2 Limit Kazanım Testi"},
+    {id:"11e", l:"Blok 5", t:"14:00 – 15:45", tx:"Eyüp B. Limit Birebir ÖSYM (önce kendin çöz, sonra hocadan dinle) + 2 Test Parçalı Fonksiyon Limit soruları"},
+    {id:"11f", l:"Blok 6", t:"17:00 – 19:00", tx:"Yusuf Mert Aslan – TYT Tarih Video 3 + Coğrafya Video 3 (Coğrafyada not al, Tarihi dinle)"},
+    {id:"11g", l:"Blok 7", t:"19:30 – 21:00", tx:"Sabahki konuları tekrar + 1 Test Türev Kazanım Testi (baş kısımlar)"},
+    {id:"11h", l:"Blok 8", t:"21:30 – 23:00", tx:"Emek Taştan 2025 Yazım Kuralları Genel Tekrar videosu", cond:"Yorgun değilsen izle, sonra uyu"},
+  ]},
+  {id:"d12", tab:"12 May", title:"12 Mayıs, Pazartesi", blocks:[
+    {id:"12a", l:"Blok 1", t:"06:00 – 07:45", tx:"Görkem Şahin Organik Kimya – Video 15-16"},
+    {id:"12b", l:"Blok 2", t:"08:00 – 09:45", tx:"Görkem Şahin Organik Kimya – Video 17-18"},
+    {id:"12c", l:"Blok 3", t:"10:30 – 11:50", tx:"Organik Kimya videolarını tam bitir + her konudan 1 test çöz"},
+    {id:"12d", l:"Blok 4", t:"12:00 – 13:45", tx:"Mert Hoca Türev – Video 11"},
+    {id:"12e", l:"Blok 5", t:"14:00 – 15:45", tx:"Mert Hoca Türev – Video 12 + Eyüp B. Türev Birebir ÖSYM (önce çöz, sonra dinle)"},
+    {id:"12f", l:"Blok 6", t:"17:00 – 19:00", tx:"Yusuf Mert Aslan – TYT Tarih Video 4 + Coğrafya Video 4 + Türevde eksik varsa bitir"},
+    {id:"12g", l:"Blok 7", t:"19:30 – 21:00", tx:"Türevin Geometrik Yorumu 2 Test + Diziler 1 Test + Logaritma 1 Test + Parabol 1 Test"},
+    {id:"12h", l:"Blok 8", t:"21:30 – 23:00", tx:"Sabahki konuların tekrarı + yetişmeyen kısım varsa hallat"},
+  ]},
+  {id:"d13", tab:"13 May", title:"13 Mayıs, Salı", blocks:[
+    {id:"13a", l:"Blok 1", t:"06:00 – 07:45", tx:"Görkem Şahin Organik Kimya – Video 19-20"},
+    {id:"13b", l:"Blok 2", t:"08:00 – 09:45", tx:"Görkem Şahin Organik Kimya – Video 21-22"},
+    {id:"13c", l:"Blok 3", t:"10:30 – 11:50", tx:"Organik Kimya videolarını tam bitir + her konudan 1 test çöz"},
+    {id:"13d", l:"Blok 4", t:"12:00 – 13:45", tx:"Trigonometri – Toplam Fark Formülleri + Yarım Açı Formülleri"},
+    {id:"13e", l:"Blok 5", t:"14:00 – 15:45", tx:"Yarım Açı ve Toplam-Fark Formülleri Soru Çözümü"},
+    {id:"13f", l:"Blok 6", t:"17:00 – 19:00", tx:"Yusuf Mert Aslan – TYT Tarih Video 5 + Coğrafya Video 5"},
+    {id:"13g", l:"Blok 7", t:"19:30 – 21:00", tx:"Sabahki konuları tekrar et + her birinden 1 test çöz"},
+    {id:"13h", l:"Blok 8", t:"21:30 – 23:00", tx:"Serbest", rest:true},
+  ]},
+  {id:"d14", tab:"14 May", title:"14 Mayıs, Çarşamba", blocks:[
+    {id:"14a", l:"Blok 1", t:"06:00 – 07:45", tx:"Görkem Şahin Organik Kimya – Video 23-24"},
+    {id:"14b", l:"Blok 2", t:"08:00 – 09:45", tx:"Organik Kimya videolarını tam bitir + soru çözümü yap"},
+    {id:"14c", l:"Blok 3", t:"10:30 – 11:50", tx:"Serbest", rest:true},
+    {id:"14d", l:"Blok 4", t:"12:00 – 13:45", tx:"Trigonometrik Denklemler – Eyüp B."},
+    {id:"14e", l:"Blok 5", t:"14:00 – 15:45", tx:"Trigonometrik Denklemler 2 Test + Türevin Geometrik Yorumu 1 Test"},
+    {id:"14f", l:"Blok 6", t:"17:00 – 19:00", tx:"Yusuf Mert Aslan – TYT Coğrafya Video 6 + Tarih Video 6"},
+    {id:"14g", l:"Blok 7", t:"19:30 – 21:00", tx:"Trigonometri 2 Genel Tekrar"},
+    {id:"14h", l:"Blok 8", t:"21:30 – 23:00", tx:"Trigonometri 2 Soru Çözümü (en az 2 test)"},
+  ]},
+  {id:"d15", tab:"15 May", title:"15 Mayıs, Perşembe", blocks:[
+    {id:"15a", l:"Blok 1", t:"06:00 – 07:45", tx:"Organik Kimya Full Tekrar"},
+    {id:"15b", l:"Blok 2", t:"08:00 – 09:45", tx:"Bıyıklı Matematik – İntegral Video 1"},
+    {id:"15c", l:"Blok 3", t:"10:30 – 11:50", tx:"Bıyıklı Matematik – İntegral Video 2-3"},
+    {id:"15d", l:"Blok 4", t:"12:00 – 13:45", tx:"Bıyıklı Matematik – İntegral Video 4-5"},
+    {id:"15e", l:"Blok 5", t:"14:00 – 15:45", tx:"Videoları tamamla + eksik varsa 1 Test Kazanım İntegral"},
+    {id:"15f", l:"Blok 6", t:"17:00 – 19:00", tx:"Bıyıklı Matematik – İntegral Video 6-7"},
+    {id:"15g", l:"Blok 7", t:"19:30 – 21:00", tx:"Bıyıklı Matematik – İntegral Video 8"},
+    {id:"15h", l:"Blok 8", t:"21:30 – 23:00", tx:"Yusuf Mert Aslan – TYT Tarih Video 7 + Coğrafya Video 7"},
+  ]},
+  {id:"d16", tab:"16 May", title:"16 Mayıs, Cuma", blocks:[
+    {id:"16a", l:"Blok 1", t:"06:00 – 07:45", tx:"Bıyıklı Matematik – İntegral Video 9-10"},
+    {id:"16b", l:"Blok 2", t:"08:00 – 09:45", tx:"Bıyıklı Matematik – İntegral Video 11-12"},
+    {id:"16c", l:"Blok 3", t:"10:30 – 11:50", tx:"Eksik kısımları tamamla + 2 Test İntegral"},
+    {id:"16d", l:"Blok 4-6", t:"12:00 – 19:00", tx:"Serbest", rest:true},
+    {id:"16e", l:"Blok 7", t:"19:30 – 21:00", tx:"Bıyıklı Matematik – İntegral Video 13"},
+    {id:"16f", l:"Blok 8", t:"21:30 – 23:00", tx:"Serbest", rest:true},
+  ]},
+  {id:"d17", tab:"17 May", title:"17 Mayıs, Cumartesi", blocks:[
+    {id:"17a", l:"Blok 1", t:"06:00 – 07:45", tx:"Bıyıklı Matematik – İntegral Video 14-15"},
+    {id:"17b", l:"Blok 2", t:"08:00 – 09:45", tx:"Bıyıklı Matematik – İntegral Video 16-17"},
+    {id:"17c", l:"Blok 3", t:"10:30 – 11:50", tx:"Eksik kısımları tamamla + 2 Test İntegral"},
+    {id:"17d", l:"Blok 4", t:"12:00 – 13:45", tx:"Parabol 1 Test + Logaritma 1 Test + Diziler 1 Test"},
+    {id:"17e", l:"Blok 5", t:"14:00 – 15:45", tx:"Limit 1 Test + Türevin Geometrik Yorumu 1 Test + İntegral 1 Test + Trigo 2 Test"},
+    {id:"17f", l:"Blok 6-8", t:"17:00 – 23:00", tx:"Hafta içi aksayan ders varsa telafi", rest:true},
+  ]},
+];
+
+let state = {};
+try { const s = localStorage.getItem('elif_yks_v1'); if (s) state = JSON.parse(s); } catch(e) {}
+let active = 0;
+let toastTimer = null;
+
+function save() { try { localStorage.setItem('elif_yks_v1', JSON.stringify(state)); } catch(e) {} }
+
+function checkable(day) { return day.blocks.filter(b => !b.rest); }
+
+function dayPct(day) {
+  const cb = checkable(day);
+  if (!cb.length) return 100;
+  return Math.round(cb.filter(b => state[b.id]).length / cb.length * 100);
+}
+
+function overall() {
+  let t = 0, d = 0;
+  DAYS.forEach(day => { const cb = checkable(day); t += cb.length; d += cb.filter(b => state[b.id]).length; });
+  return { done: d, total: t, pct: t ? Math.round(d / t * 100) : 0 };
+}
+
+function confetti() {
+  const colors = ['#D4537E','#ED93B1','#F4C0D1','#FBEAF0','#ff6b9d','#ffb3c6'];
+  for (let i = 0; i < 18; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = (20 + Math.random() * 60) + 'vw';
+      el.style.top = (30 + Math.random() * 30) + 'vh';
+      el.style.background = colors[Math.floor(Math.random() * colors.length)];
+      el.style.animationDelay = (Math.random() * 0.3) + 's';
+      el.style.width = el.style.height = (6 + Math.random() * 8) + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1500);
+    }, i * 30);
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function toggle(id) {
+  const wasOff = !state[id];
+  state[id] = wasOff;
+  save();
+  if (wasOff) {
+    showToast('Elifimi çok seviyorum 💗');
+    confetti();
+  }
+  render();
+}
+
+function switchDay(i) {
+  active = i;
+  render();
+  document.getElementById('body').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderTabs() {
+  const el = document.getElementById('tabs');
+  el.innerHTML = DAYS.map((d, i) => {
+    const pct = dayPct(d);
+    const isA = i === active;
+    const isDone = pct === 100;
+    return `<div class="tab${isA ? ' active' : ''}${isDone && !isA ? ' done' : ''}" onclick="switchDay(${i})">${d.tab}${isDone ? ' 💗' : ''}</div>`;
+  }).join('');
+  // scroll active tab into view
+  setTimeout(() => {
+    const tabs = el.querySelectorAll('.tab');
+    if (tabs[active]) tabs[active].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }, 50);
+}
+
+function renderBody() {
+  const day = DAYS[active];
+  const cb = checkable(day);
+  const doneCnt = cb.filter(b => state[b.id]).length;
+  const pct = dayPct(day);
+  const allDone = pct === 100 && cb.length > 0;
+
+  document.getElementById('body').innerHTML = `
+    <div class="day-meta">
+      <div class="day-name">${day.title}</div>
+      <div class="day-stat">💗 ${doneCnt}/${cb.length}</div>
+    </div>
+    <div class="day-bar-row">
+      <div class="day-bar-wrap"><div class="day-bar-fill" style="width:${pct}%"></div></div>
+      <div class="day-bar-pct">${pct}%</div>
+    </div>
+    <div class="blocks">
+      ${day.blocks.map(b => `
+        <div class="bcard${b.rest ? ' rest' : ''}${state[b.id] ? ' done' : ''}" ${!b.rest ? `onclick="toggle('${b.id}')"` : ''}>
+          <div class="cb">
+            <svg class="cbcheck" width="13" height="13" viewBox="0 0 13 13" fill="none">
+              <polyline points="2,6.5 5.5,10 11,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="bcontent">
+            <div class="bmeta">
+              ${b.rest
+                ? `<span class="rest-lbl">${b.l}</span>`
+                : `<span class="blabel">${b.l}</span>`}
+              <span class="btime">${b.t}</span>
+            </div>
+            <div class="btext">${b.tx}</div>
+            ${b.cond ? `<div class="bcond">⚠️ ${b.cond}</div>` : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    ${allDone ? `<div class="day-done-bar"><p>💗 Günün tüm blokları tamam! Elifim harika! 💗</p></div>` : ''}
+  `;
+}
+
+function renderOverall() {
+  const o = overall();
+  document.getElementById('opct').textContent = o.pct + '%';
+  document.getElementById('onum').textContent = o.done + ' / ' + o.total + ' blok';
+  document.getElementById('obar').style.width = o.pct + '%';
+}
+
+function render() {
+  renderTabs();
+  renderBody();
+  renderOverall();
+}
+
+render();
+</script>
+</body>
+</html>
